@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT Connect — Magazine Style</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#ffffff;
+  --bg2:#f8f8f8;
+  --text:#111111;
+  --text2:#555555;
+  --text3:#999999;
+  --border:#ebebeb;
+  --teal:#00897b;
+  --teal-dark:#00695c;
+  --teal-light:#e0f2f1;
+  --coral:#e64a19;
+  --coral-light:#fbe9e7;
+  --sky:#0288d1;
+  --sky-light:#e1f5fe;
+  --amber:#f57c00;
+  --amber-light:#fff3e0;
+  --violet:#5e35b1;
+  --violet-light:#ede7f6;
+  --lime:#558b2f;
+  --lime-light:#f1f8e9;
+  --display:'DM Serif Display',serif;
+  --body:'DM Sans',sans-serif;
+  --radius:10px;
+}
+body{font-family:var(--body);background:var(--bg);color:var(--text);min-height:100vh}
+
+.page{max-width:1380px;margin:0 auto;padding:0}
+
+/* ── HERO STRIP ── */
+.hero-strip{
+  background:var(--teal);
+  padding:52px 48px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  align-items:center;
+  margin-bottom:0;
+  animation:fadeIn .5s ease both;
+}
+@media(max-width:900px){.hero-strip{grid-template-columns:1fr;padding:36px 24px}}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:4px 14px;font-size:11px;font-weight:500;color:rgba(255,255,255,.9);margin-bottom:18px;letter-spacing:.06em}
+.hero-title{font-family:var(--display);font-size:52px;line-height:1.05;color:#fff;margin-bottom:16px}
+.hero-title em{font-style:italic;color:rgba(255,255,255,.8)}
+.hero-sub{font-size:14px;color:rgba(255,255,255,.7);line-height:1.7;margin-bottom:28px;max-width:440px}
+.hero-cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.cta-main{background:#fff;color:var(--teal-dark);padding:12px 28px;border-radius:8px;font-weight:700;font-size:13px;border:none;cursor:pointer;font-family:var(--body);transition:all .2s}
+.cta-main:hover{background:#e0f2f1;transform:translateY(-1px)}
+.cta-sec{background:transparent;color:#fff;padding:12px 24px;border-radius:8px;font-weight:600;font-size:13px;border:2px solid rgba(255,255,255,.4);cursor:pointer;font-family:var(--body);transition:all .2s}
+.cta-sec:hover{border-color:rgba(255,255,255,.8)}
+.hero-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.hm-box{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:var(--radius);padding:20px 16px;text-align:center}
+.hm-num{font-family:var(--display);font-size:36px;color:#fff;margin-bottom:4px;line-height:1}
+.hm-lbl{font-size:11px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.1em}
+
+/* ── ALERT BAR ── */
+.alert-strip{background:#fff9c4;border-bottom:3px solid #f9a825;padding:12px 48px;display:flex;align-items:center;gap:16px;font-size:13px;margin-bottom:0}
+@media(max-width:900px){.alert-strip{padding:12px 24px}}
+.alert-strip strong{color:#e65100;font-weight:700}
+.alert-strip span{color:#5d4037;flex:1}
+.alert-strip a{color:#e65100;font-weight:700;white-space:nowrap}
+
+/* ── MAIN CONTENT ── */
+.content{padding:40px 48px}
+@media(max-width:900px){.content{padding:24px}}
+
+/* ── WP LABEL ── */
+.wp-label{font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.14em;font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:6px;font-family:var(--body)}
+
+/* ── SECTION HEADING ── */
+.sh{font-family:var(--display);font-size:26px;margin-bottom:4px}
+.sh-sub{font-size:12px;color:var(--text3);margin-bottom:20px;font-family:var(--body)}
+
+/* ── STAT ROW ── */
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:40px}
+@media(max-width:900px){.stat-row{grid-template-columns:repeat(2,1fr)}}
+.stat-box{background:var(--bg);padding:24px 20px;position:relative;transition:background .15s;cursor:default}
+.stat-box:hover{background:var(--bg2)}
+.stat-box-color{position:absolute;top:0;left:0;right:0;height:3px}
+.stat-num{font-family:var(--display);font-size:38px;line-height:1;margin-bottom:6px}
+.stat-lbl{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--text3);margin-bottom:4px;font-weight:600}
+.stat-note{font-size:11px;color:var(--text2)}
+.stat-icon{position:absolute;top:20px;right:20px;font-size:22px;opacity:.5}
+
+/* ── FEATURED NEWS (News Web Part) ── */
+.news-layout{display:grid;grid-template-columns:2fr 1fr;gap:24px;margin-bottom:40px}
+@media(max-width:1000px){.news-layout{grid-template-columns:1fr}}
+.news-feature{border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);cursor:pointer;transition:all .2s}
+.news-feature:hover{box-shadow:0 8px 32px rgba(0,0,0,.1)}
+.nf-img{height:220px;display:flex;align-items:center;justify-content:center;font-size:64px;position:relative}
+.nf-cat{position:absolute;bottom:16px;left:16px;background:var(--teal);color:#fff;font-size:10px;font-weight:700;padding:4px 12px;border-radius:4px;letter-spacing:.08em;text-transform:uppercase}
+.nf-body{padding:22px}
+.nf-title{font-family:var(--display);font-size:22px;line-height:1.25;margin-bottom:8px;color:var(--text)}
+.nf-desc{font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:12px}
+.nf-meta{font-size:11px;color:var(--text3)}
+.news-stack{display:flex;flex-direction:column;gap:16px}
+.ns-item{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:all .2s;display:flex}
+.ns-item:hover{box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.ns-img{width:80px;min-height:80px;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
+.ns-body{padding:14px;flex:1}
+.ns-cat{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.ns-title{font-size:13px;font-weight:600;color:var(--text);line-height:1.3;margin-bottom:4px}
+.ns-meta{font-size:11px;color:var(--text3)}
+
+/* ── COLOUR BLOCK GRID ── */
+.colour-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:40px}
+@media(max-width:900px){.colour-grid{grid-template-columns:repeat(2,1fr)}}
+.colour-card{border-radius:var(--radius);padding:24px 20px;cursor:pointer;transition:transform .2s;position:relative;overflow:hidden}
+.colour-card:hover{transform:translateY(-3px)}
+.colour-card::after{content:'→';position:absolute;bottom:16px;right:20px;font-size:18px;opacity:.6}
+.cc-icon{font-size:28px;margin-bottom:14px}
+.cc-title{font-size:14px;font-weight:700;margin-bottom:4px;line-height:1.2}
+.cc-sub{font-size:11px;opacity:.75}
+
+/* ── SERVICE TABLE (List Web Part) ── */
+.svc-table-wrap{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:40px}
+.svc-table-head{background:var(--text);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700}
+.svc-table-row{display:grid;grid-template-columns:1fr 120px 100px 80px;align-items:center;padding:13px 20px;border-bottom:1px solid var(--border);font-size:13px;transition:background .1s}
+.svc-table-row:hover{background:var(--bg2)}
+.svc-table-row:last-child{border-bottom:none}
+.svc-table-sub{font-size:11px;color:var(--text3);margin-top:2px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:600}
+.pill-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.pill-ok{background:var(--lime-light);color:var(--lime)}
+.pill-warn{background:var(--amber-light);color:var(--amber)}
+.pill-down{background:var(--coral-light);color:var(--coral)}
+.uptime-bar{height:4px;background:#eee;border-radius:2px;margin-top:4px}
+.uptime-fill{height:100%;border-radius:2px}
+
+/* ── PEOPLE + EVENTS ROW ── */
+.pe-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:40px}
+@media(max-width:900px){.pe-grid{grid-template-columns:1fr}}
+
+/* ── PEOPLE CARDS ── */
+.people-grid2{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pc{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:18px 12px;text-align:center;transition:all .2s;cursor:pointer}
+.pc:hover{background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.08);transform:translateY(-2px)}
+.pc-av{width:48px;height:48px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#fff;position:relative}
+.pc-online{position:absolute;bottom:1px;right:1px;width:12px;height:12px;border-radius:50%;border:2px solid var(--bg2)}
+.pc-name{font-size:12px;font-weight:600;color:var(--text);margin-bottom:2px}
+.pc-role{font-size:10px;color:var(--text3)}
+
+/* ── EVENTS LIST ── */
+.event-list2{display:flex;flex-direction:column;gap:0}
+.el-item{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:16px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s;align-items:start}
+.el-item:last-child{border-bottom:none}
+.el-item:hover{background:var(--bg2)}
+.el-date{background:var(--text);color:#fff;border-radius:8px;padding:8px 6px;text-align:center}
+.el-d{font-family:var(--display);font-size:22px;line-height:1;color:#fff}
+.el-m{font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.6);margin-top:2px}
+.el-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px}
+.el-time{font-size:11px;color:var(--text3);margin-bottom:5px}
+.el-tag{display:inline-block;font-size:10px;padding:2px 9px;border-radius:4px;font-weight:600}
+
+/* ── KNOWLEDGE CARDS ── */
+.know-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:40px}
+@media(max-width:900px){.know-grid{grid-template-columns:1fr}}
+.kc{border:1px solid var(--border);border-radius:var(--radius);padding:20px;cursor:pointer;transition:all .2s}
+.kc:hover{box-shadow:0 4px 20px rgba(0,0,0,.08);transform:translateY(-2px);border-color:transparent}
+.kc-icon{font-size:28px;margin-bottom:12px}
+.kc-title{font-size:14px;font-weight:700;margin-bottom:6px;color:var(--text)}
+.kc-desc{font-size:12px;color:var(--text2);line-height:1.5;margin-bottom:12px}
+.kc-link{font-size:11px;font-weight:700;display:flex;align-items:center;gap:4px}
+
+/* ── FOOTER ── */
+.page-footer{background:var(--text);color:rgba(255,255,255,.5);padding:24px 48px;display:flex;align-items:center;justify-content:space-between;font-size:12px;flex-wrap:wrap;gap:12px}
+.pf-links{display:flex;gap:24px}
+.pf-links a{color:rgba(255,255,255,.5);text-decoration:none;transition:color .15s}
+.pf-links a:hover{color:#fff}
+.pf-status{display:flex;align-items:center;gap:6px;color:#4db6ac}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HERO (Hero Web Part) -->
+  <div class="wp-label" style="padding:16px 48px 0;background:#00897b;color:rgba(255,255,255,.5)">📌 Hero Web Part</div>
+  <div class="hero-strip">
+    <div>
+      <div class="hero-badge">🖥️ IT Services · Razor Technology</div>
+      <h1 class="hero-title">IT <em>Connect</em><br>Your digital<br>workspace hub</h1>
+      <p class="hero-sub">One destination for support, services, system health and everything technology. Built for everyone at Razor Technology.</p>
+      <div class="hero-cta-row">
+        <button class="cta-main">🎫 Get IT Support</button>
+        <button class="cta-sec">📖 Service Catalogue</button>
+      </div>
+    </div>
+    <div class="hero-metrics">
+      <div class="hm-box"><div class="hm-num">99.7%</div><div class="hm-lbl">Uptime</div></div>
+      <div class="hm-box"><div class="hm-num">142</div><div class="hm-lbl">Open Tickets</div></div>
+      <div class="hm-box"><div class="hm-num">4.2h</div><div class="hm-lbl">Avg Fix Time</div></div>
+      <div class="hm-box"><div class="hm-num">18</div><div class="hm-lbl">On-Call Staff</div></div>
+      <div class="hm-box"><div class="hm-num">96%</div><div class="hm-lbl">Satisfaction</div></div>
+      <div class="hm-box"><div class="hm-num">8</div><div class="hm-lbl">Changes Queued</div></div>
+    </div>
+  </div>
+
+  <!-- ALERT (Highlighted Content Web Part) -->
+  <div class="alert-strip">
+    <span>⚠️ <strong>Active Incident:</strong> Exchange Online — some users experiencing email delays. Investigating now.</span>
+    <a href="#">Status & Updates →</a>
+  </div>
+
+  <div class="content">
+
+    <!-- KPI STATS (Quick Chart Web Part) -->
+    <div class="wp-label">📊 Quick Chart / KPI Web Parts</div>
+    <div class="stat-row">
+      <div class="stat-box"><div class="stat-box-color" style="background:var(--teal)"></div><div class="stat-icon">💚</div><div class="stat-lbl">System Uptime</div><div class="stat-num" style="color:var(--teal)">99.7%</div><div class="stat-note">↑ 0.2% vs last month</div></div>
+      <div class="stat-box"><div class="stat-box-color" style="background:var(--coral)"></div><div class="stat-icon">⚠️</div><div class="stat-lbl">Critical Alerts</div><div class="stat-num" style="color:var(--coral)">3</div><div class="stat-note">Requires attention</div></div>
+      <div class="stat-box"><div class="stat-box-color" style="background:var(--amber)"></div><div class="stat-icon">🎫</div><div class="stat-lbl">Open Tickets</div><div class="stat-num" style="color:var(--amber)">142</div><div class="stat-note">12 high priority</div></div>
+      <div class="stat-box"><div class="stat-box-color" style="background:var(--sky)"></div><div class="stat-icon">⚡</div><div class="stat-lbl">Resolution Time</div><div class="stat-num" style="color:var(--sky)">4.2h</div><div class="stat-note">SLA: 8h · On target</div></div>
+    </div>
+
+    <!-- NEWS (News Web Part) -->
+    <div class="sh">Latest IT News</div>
+    <div class="sh-sub">Stay up to date with technology updates, announcements and releases</div>
+    <div class="wp-label">📰 News Web Part</div>
+    <div class="news-layout">
+      <div class="news-feature">
+        <div class="nf-img" style="background:linear-gradient(135deg,#004d40,#00897b)"><span>🤖</span><div class="nf-cat">New Feature</div></div>
+        <div class="nf-body">
+          <div class="nf-title">Microsoft 365 Copilot is now live — here's how to get started</div>
+          <div class="nf-desc">AI-powered assistance is now available across Teams, Outlook, Word, and Excel for all staff. This guide walks you through everything you need to know.</div>
+          <div class="nf-meta">IT Team · 3 days ago · 4 min read</div>
+        </div>
+      </div>
+      <div class="news-stack">
+        <div class="ns-item">
+          <div class="ns-img" style="background:var(--lime-light)"><span>🛡️</span></div>
+          <div class="ns-body"><div class="ns-cat" style="color:var(--lime)">Security</div><div class="ns-title">MFA rollout complete — 100% of accounts protected</div><div class="ns-meta">Security Team · 5 days ago</div></div>
+        </div>
+        <div class="ns-item">
+          <div class="ns-img" style="background:var(--sky-light)"><span>☁️</span></div>
+          <div class="ns-body"><div class="ns-cat" style="color:var(--sky)">Infrastructure</div><div class="ns-title">Azure migration Phase 2 confirmed for April go-live</div><div class="ns-meta">Cloud Team · 1 week ago</div></div>
+        </div>
+        <div class="ns-item">
+          <div class="ns-img" style="background:var(--violet-light)"><span>📊</span></div>
+          <div class="ns-body"><div class="ns-cat" style="color:var(--violet)">Tools</div><div class="ns-title">Power BI Premium now available for all analysts</div><div class="ns-meta">Data Team · 2 weeks ago</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUICK LINKS (Quick Links Web Part — Colour Tiles) -->
+    <div class="sh">Self-Service & Quick Access</div>
+    <div class="sh-sub">Get things done faster — no need to call the helpdesk</div>
+    <div class="wp-label">🔗 Quick Links Web Part</div>
+    <div class="colour-grid">
+      <div class="colour-card" style="background:var(--teal);color:#fff">
+        <div class="cc-icon">🎫</div><div class="cc-title">Raise a Support Ticket</div><div class="cc-sub">Log an IT request or incident via ServiceNow</div>
+      </div>
+      <div class="colour-card" style="background:var(--sky);color:#fff">
+        <div class="cc-icon">🔐</div><div class="cc-title">Reset Your Password</div><div class="cc-sub">Self-service password reset without calling IT</div>
+      </div>
+      <div class="colour-card" style="background:var(--violet);color:#fff">
+        <div class="cc-icon">📱</div><div class="cc-title">Enrol a Device</div><div class="cc-sub">Register your phone or laptop in Intune MDM</div>
+      </div>
+      <div class="colour-card" style="background:var(--amber);color:#fff">
+        <div class="cc-icon">📚</div><div class="cc-title">IT Knowledge Base</div><div class="cc-sub">How-to guides, FAQs and troubleshooting articles</div>
+      </div>
+    </div>
+
+    <!-- SERVICE HEALTH (Service Health Web Part) -->
+    <div class="sh">Service Health Dashboard</div>
+    <div class="sh-sub">Current status of all IT systems and platforms</div>
+    <div class="wp-label">🩺 Service Health Web Part</div>
+    <div class="svc-table-wrap">
+      <div class="svc-table-head">
+        <span>🩺</span> Live Service Status — Updated 5 minutes ago
+      </div>
+      <div class="svc-table-row"><div><div>Microsoft 365</div><div class="svc-table-sub">Core productivity suite</div></div><div><div class="pill pill-ok"><div class="pill-dot" style="background:var(--lime)"></div>Operational</div></div><div><div style="font-size:12px;color:var(--text3)">Last 30 days</div><div class="uptime-bar"><div class="uptime-fill" style="width:100%;background:var(--lime)"></div></div></div><div style="font-size:13px;font-weight:700;color:var(--lime)">100%</div></div>
+      <div class="svc-table-row"><div><div>Microsoft Teams</div><div class="svc-table-sub">Collaboration & meetings</div></div><div><div class="pill pill-ok"><div class="pill-dot" style="background:var(--lime)"></div>Operational</div></div><div><div style="font-size:12px;color:var(--text3)">Last 30 days</div><div class="uptime-bar"><div class="uptime-fill" style="width:100%;background:var(--lime)"></div></div></div><div style="font-size:13px;font-weight:700;color:var(--lime)">100%</div></div>
+      <div class="svc-table-row"><div><div>Exchange Online</div><div class="svc-table-sub">Email — Incident active</div></div><div><div class="pill pill-warn"><div class="pill-dot" style="background:var(--amber)"></div>Degraded</div></div><div><div style="font-size:12px;color:var(--text3)">Last 30 days</div><div class="uptime-bar"><div class="uptime-fill" style="width:94%;background:var(--amber)"></div></div></div><div style="font-size:13px;font-weight:700;color:var(--amber)">94%</div></div>
+      <div class="svc-table-row"><div><div>SharePoint Online</div><div class="svc-table-sub">Intranet & document management</div></div><div><div class="pill pill-ok"><div class="pill-dot" style="background:var(--lime)"></div>Operational</div></div><div><div style="font-size:12px;color:var(--text3)">Last 30 days</div><div class="uptime-bar"><div class="uptime-fill" style="width:100%;background:var(--lime)"></div></div></div><div style="font-size:13px;font-weight:700;color:var(--lime)">100%</div></div>
+      <div class="svc-table-row"><div><div>Cisco AnyConnect VPN</div><div class="svc-table-sub">Remote access — Incident active</div></div><div><div class="pill pill-down"><div class="pill-dot" style="background:var(--coral)"></div>Incident</div></div><div><div style="font-size:12px;color:var(--text3)">Last 30 days</div><div class="uptime-bar"><div class="uptime-fill" style="width:81%;background:var(--coral)"></div></div></div><div style="font-size:13px;font-weight:700;color:var(--coral)">81%</div></div>
+      <div class="svc-table-row"><div><div>SAP ERP</div><div class="svc-table-sub">Enterprise resource planning</div></div><div><div class="pill pill-ok"><div class="pill-dot" style="background:var(--lime)"></div>Operational</div></div><div><div style="font-size:12px;color:var(--text3)">Last 30 days</div><div class="uptime-bar"><div class="uptime-fill" style="width:98%;background:var(--lime)"></div></div></div><div style="font-size:13px;font-weight:700;color:var(--lime)">98%</div></div>
+    </div>
+
+    <!-- PEOPLE + EVENTS ── -->
+    <div class="pe-grid">
+      <div>
+        <div class="sh" style="font-size:22px">Meet the IT Team</div>
+        <div class="sh-sub">Your go-to contacts for technology support and services</div>
+        <div class="wp-label">👥 People Web Part</div>
+        <div class="people-grid2">
+          <div class="pc"><div class="pc-av" style="background:#00897b"><span>SK</span><div class="pc-online" style="background:#00e676"></div></div><div class="pc-name">Sarah Kim</div><div class="pc-role">IT Manager</div></div>
+          <div class="pc"><div class="pc-av" style="background:#1565c0"><span>JT</span><div class="pc-online" style="background:#00e676"></div></div><div class="pc-name">James Torres</div><div class="pc-role">Sys Admin</div></div>
+          <div class="pc"><div class="pc-av" style="background:#6a1b9a"><span>AL</span><div class="pc-online" style="background:#ffd740"></div></div><div class="pc-name">Anna Lee</div><div class="pc-role">SP Developer</div></div>
+          <div class="pc"><div class="pc-av" style="background:#e65100"><span>MR</span><div class="pc-online" style="background:#00e676"></div></div><div class="pc-name">Mike Ross</div><div class="pc-role">Helpdesk</div></div>
+          <div class="pc"><div class="pc-av" style="background:#0277bd"><span>PW</span><div class="pc-online" style="background:#bdbdbd"></div></div><div class="pc-name">Paul Wright</div><div class="pc-role">Network Eng.</div></div>
+          <div class="pc"><div class="pc-av" style="background:#b71c1c"><span>ZC</span><div class="pc-online" style="background:#00e676"></div></div><div class="pc-name">Zoe Chen</div><div class="pc-role">Security</div></div>
+          <div class="pc"><div class="pc-av" style="background:#2e7d32"><span>DK</span><div class="pc-online" style="background:#00e676"></div></div><div class="pc-name">Dave Kumar</div><div class="pc-role">Cloud Arch.</div></div>
+          <div class="pc"><div class="pc-av" style="background:#4527a0"><span>NB</span><div class="pc-online" style="background:#ffd740"></div></div><div class="pc-name">Nora Blake</div><div class="pc-role">Data Eng.</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="sh" style="font-size:22px">Upcoming IT Events</div>
+        <div class="sh-sub">Scheduled maintenance, meetings and changes</div>
+        <div class="wp-label">📅 Events Web Part</div>
+        <div style="border:1px solid var(--border);border-radius:var(--radius);overflow:hidden">
+          <div class="event-list2">
+            <div class="el-item"><div class="el-date"><div class="el-d">20</div><div class="el-m">Mar</div></div><div><div class="el-title">CAB — Change Advisory Board</div><div class="el-time">Thursday · 10:00am · Microsoft Teams</div><div class="el-tag" style="background:var(--sky-light);color:var(--sky)">Change Mgmt</div></div></div>
+            <div class="el-item"><div class="el-date"><div class="el-d">22</div><div class="el-m">Mar</div></div><div><div class="el-title">ERP Maintenance Window</div><div class="el-time">Saturday · 12:00am – 4:00am</div><div class="el-tag" style="background:var(--amber-light);color:var(--amber)">Planned Downtime</div></div></div>
+            <div class="el-item"><div class="el-date"><div class="el-d">25</div><div class="el-m">Mar</div></div><div><div class="el-title">IT All-Hands Monthly</div><div class="el-time">Tuesday · 2:00pm · Building A, Room 3</div><div class="el-tag" style="background:var(--teal-light);color:var(--teal-dark)">Team Meeting</div></div></div>
+            <div class="el-item"><div class="el-date"><div class="el-d">28</div><div class="el-m">Mar</div></div><div><div class="el-title">Azure Migration — Phase 2 Kickoff</div><div class="el-time">Friday · 9:00am · Teams + Level 2 Boardroom</div><div class="el-tag" style="background:var(--violet-light);color:var(--violet)">Project</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KNOWLEDGE BASE (Highlighted Content Web Part) -->
+    <div class="sh">IT Knowledge Base</div>
+    <div class="sh-sub">Popular self-help articles and how-to guides</div>
+    <div class="wp-label">📄 Highlighted Content Web Part</div>
+    <div class="know-grid">
+      <div class="kc"><div class="kc-icon">🔐</div><div class="kc-title">How to reset your password</div><div class="kc-desc">Step-by-step guide to resetting your Microsoft 365 password using the self-service portal.</div><div class="kc-link" style="color:var(--teal)">Read guide <span>→</span></div></div>
+      <div class="kc"><div class="kc-icon">📱</div><div class="kc-title">Setting up Authenticator app</div><div class="kc-desc">Configure Microsoft Authenticator on iOS or Android for multi-factor authentication.</div><div class="kc-link" style="color:var(--sky)">Read guide <span>→</span></div></div>
+      <div class="kc"><div class="kc-icon">🖥️</div><div class="kc-title">Connecting to VPN remotely</div><div class="kc-desc">How to install and connect to Cisco AnyConnect VPN from home or when travelling.</div><div class="kc-link" style="color:var(--violet)">Read guide <span>→</span></div></div>
+      <div class="kc"><div class="kc-icon">📋</div><div class="kc-title">Request software or access</div><div class="kc-desc">How to raise a software request, application access, or new licence through ServiceNow.</div><div class="kc-link" style="color:var(--coral)">Read guide <span>→</span></div></div>
+      <div class="kc"><div class="kc-icon">💾</div><div class="kc-title">OneDrive backup & sync</div><div class="kc-desc">Ensure your files are backed up and syncing correctly across all your devices.</div><div class="kc-link" style="color:var(--amber)">Read guide <span>→</span></div></div>
+      <div class="kc"><div class="kc-icon">🖨️</div><div class="kc-title">Add a printer to your device</div><div class="kc-desc">Instructions for adding network printers on Windows and macOS in the office.</div><div class="kc-link" style="color:var(--lime)">Read guide <span>→</span></div></div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER (Text Web Part) -->
+  <div style="padding:0 48px 0"><div class="wp-label">📝 Text Web Part</div></div>
+  <div class="page-footer">
+    <div class="pf-status"><span style="width:8px;height:8px;border-radius:50%;background:#4db6ac;display:inline-block"></span>All systems monitored · Last updated 17 Mar 2025, 09:14</div>
+    <div class="pf-links">
+      <a href="#">IT Policy</a><a href="#">Service Catalogue</a><a href="#">Security Hub</a><a href="#">Contact NOC</a><a href="#">Privacy</a>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
